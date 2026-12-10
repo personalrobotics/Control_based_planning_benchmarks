@@ -1,0 +1,5 @@
+Copied unchanged from the PyPI package reeds_shepp 1.0.7 (https://github.com/liespace/pyReedsShepp),
+BSD license, see the file headers.
+sha256:
+eb009a0207c1e6650f6050aff060db53c71a28324b6fd897a7d8273767de1ede  reeds_shepp.h
+71819ed81bdf3d0a5af33a921ed32f3aa4744e9ce5d5adbcc4250892bdc0006a  reeds_shepp.cpp

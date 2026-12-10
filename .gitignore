@@ -1,0 +1,12 @@
+results/
+results_clamped/
+__pycache__/
+*.tmp
+forward.log
+backward.log
+plots/
+*.log
+problems/pusht_swap_diag.json
+# machine-specific launch chains (hardcoded paths)
+scripts/local/
+problems/pusht_swap_adaptive*.json

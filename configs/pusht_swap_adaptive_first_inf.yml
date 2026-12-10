@@ -1,0 +1,98 @@
+# Adaptive IGHA* on pusht_swap (IGHAStar branch Adaptive_IGHAStar): configs/pusht_swap.yml with rho inf until the first solution, then rho 2, h =
+# pusht_multi's admissible bound (h_admissible, T speed 2 x max_agent_vel) and h_ada = mj_pusht #26's heuristic
+# (h_ada_weight 4 x the summed legacy + h_ada_approach_weight 1 x the approach time, pusht_multi's defaults).
+# pusht_swap.yml: from mj_pusht examples/swap_open.yml (origin/main 5883404), its experiment_info_default.
+# Chipmunk pusht_multi, the phys-pin physics now in IGHAStar main (a pusher with mass
+# through a force-capped joint, at-rest goals, no edge rejected for penetration).
+experiment_info_default:
+  resolution:
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 0.5
+  - 40.0
+  - 40.0
+  - 0.5
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 0.5
+  - 50.0
+  - 50.0
+  - 0.5
+  tolerance:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 0.01
+  - 1.0
+  - 1.0
+  - 0.01
+  - 25.0
+  - 25.0
+  - 25.0
+  - 25.0
+  - 0.25
+  - 25.0
+  - 25.0
+  - 0.25
+  epsilon:
+  - 1.0e9
+  - 1.0e9
+  - 20.0
+  - 20.0
+  - 0.349
+  - 20.0
+  - 20.0
+  - 0.349
+  - 1.0e9
+  - 1.0e9
+  - 5.0
+  - 5.0
+  - 0.05
+  - 5.0
+  - 5.0
+  - 0.05
+  LCR:
+  - 1.0e9
+  - 1.0e9
+  - 20.0
+  - 20.0
+  - 0.349
+  - 20.0
+  - 20.0
+  - 0.349
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  division_factor: 2.0
+  max_expansions: 100000
+  hysteresis: 500
+  adaptive:
+    rho_first: .inf
+    rho: 2.0
+  node_info:
+    h_admissible: true
+    node_type: pusht_multi
+    n_substeps: 33
+    workspace_lo: 0.0
+    workspace_hi: 512.0
+    agent_x_hi: 512.0
+    num_tees: 2
+    objective: rearrange
+    max_agent_force: 64000.0
+    open_right: false
+    n_directions: 24
+    action_radii:
+    - 200.0
+    max_agent_vel: 150.0
+    max_penetration_px: 100000000.0
+    dynamics: chipmunk

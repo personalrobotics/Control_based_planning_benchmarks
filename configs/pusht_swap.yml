@@ -1,0 +1,91 @@
+# The planner config of pusht_swap: from mj_pusht examples/swap_open.yml (origin/main 5883404), its experiment_info_default.
+# Chipmunk pusht_multi, the phys-pin physics now in IGHAStar main (a pusher with mass
+# through a force-capped joint, at-rest goals, no edge rejected for penetration).
+experiment_info_default:
+  resolution:
+  - 40.0
+  - 40.0
+  - 40.0
+  - 40.0
+  - 0.5
+  - 40.0
+  - 40.0
+  - 0.5
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 0.5
+  - 50.0
+  - 50.0
+  - 0.5
+  tolerance:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 0.01
+  - 1.0
+  - 1.0
+  - 0.01
+  - 25.0
+  - 25.0
+  - 25.0
+  - 25.0
+  - 0.25
+  - 25.0
+  - 25.0
+  - 0.25
+  epsilon:
+  - 1.0e9
+  - 1.0e9
+  - 20.0
+  - 20.0
+  - 0.349
+  - 20.0
+  - 20.0
+  - 0.349
+  - 1.0e9
+  - 1.0e9
+  - 5.0
+  - 5.0
+  - 0.05
+  - 5.0
+  - 5.0
+  - 0.05
+  LCR:
+  - 1.0e9
+  - 1.0e9
+  - 20.0
+  - 20.0
+  - 0.349
+  - 20.0
+  - 20.0
+  - 0.349
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  - 1.0e9
+  division_factor: 2.0
+  max_expansions: 100000
+  hysteresis: 500
+  node_info:
+    node_type: pusht_multi
+    n_substeps: 33
+    workspace_lo: 0.0
+    workspace_hi: 512.0
+    agent_x_hi: 512.0
+    num_tees: 2
+    objective: rearrange
+    max_agent_force: 64000.0
+    open_right: false
+    n_directions: 24
+    action_radii:
+    - 200.0
+    max_agent_vel: 150.0
+    max_penetration_px: 100000000.0
+    dynamics: chipmunk
