@@ -61,9 +61,9 @@ Every script finds the repo from its own location, so run them from anywhere.
 - **Physics.** The kinodynamic and hovercraft rollouts treat the velocity limits as constraints: an edge whose twist
   leaves `[min_vel, max_vel]` (or `|omega| > max_omega`, hovercraft) at any step is invalid. Unlike a clamp, this is
   time reversible, which Bi-IGHA\*'s backward search needs. The kinematic model sets its speed from the control.
-- **IGHA\*'s goal cost.** A goal is recorded at `g + near_meet_distance(goal)`: with `goal_cost_includes_near_meet`
-  (IGHA\* only), `paper_env.h` adds the distance to `g` inside the goal test, once per vertex, so the vertex keeps its
-  cell. Bi-IGHA\*'s goal cost needs no change.
+- **IGHA\*'s goal cost.** `ighastar` records a goal at its `g + h` (ighastar PR #68 and later): `h`, an admissible
+  lower bound on the cost from the goal region to the goal itself, takes the place of the near-meet distance the
+  original IGHA\* added. An older `ighastar` records `g` and gives lower IGHA\* costs.
 - **Unsolved cost.** The C++ search's best cost is 1e5 until it has a solution, and the plotting code counts any
   cost below 1e8 as solved, so `run_one.py` writes 1e9 instead.
 - **SST:**

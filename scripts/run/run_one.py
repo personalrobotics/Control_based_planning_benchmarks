@@ -62,9 +62,6 @@ def main():
     # rollouts on OMP_NUM_THREADS threads per search direction (farm.sh THREADS); the result does not depend on it
     config = build.planner_config(problem, problem["search_res"], problem["resolution"],
                                   omp_threads=int(os.environ.get("OMP_NUM_THREADS", "1")))
-    # IGHA*'s goal cost is g + near-meet distance to the goal; Bi-IGHA*'s needs no change (paper_env.h).
-    config["experiment_info_default"]["goal_cost_includes_near_meet"] = (
-        not bidirectional and os.environ.get("GOAL_COST_NEAR_MEET", "1") == "1")  # 0: diagnosis only
     if a:
         config["experiment_info_default"].update(adaptive=CASES[a.group(1)], h_ada=H_ADA[a.group(2)])
     module = build.planner_module(model)

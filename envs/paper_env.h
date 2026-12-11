@@ -471,10 +471,6 @@ public:
   sampling::GoalSamplingConfig goal_sampling;
   float division_factor;
 
-  // One-way search only (run_one.py sets it for IGHA*): see reached_goal_region.
-  bool goal_cost_includes_near_meet = false;
-  std::unordered_set<const Node *> goal_cost_added; // vertices whose g already includes it
-
   // Adaptive IGHA* (ighastar Environments/README.md): experiment_info_default h_ada {type, weight} turns on
   // f_ada = g + h_ada in Succ. weighted: weight * h. grid: weight * the cost-to-go over a grid of free cells (no
   // car dynamics), in h's units: 8-connected Dijkstra from the goal over 2 x 2 pixel cells, a cell free when all
@@ -584,8 +580,6 @@ public:
       ada_weight = h_ada.contains("weight") ? h_ada["weight"].cast<float>() : 1.f;
       TORCH_CHECK(ada_weight > 0.f && std::isfinite(ada_weight), "h_ada weight must be positive and finite");
     }
-    goal_cost_includes_near_meet = info.contains("goal_cost_includes_near_meet") &&
-                                   info["goal_cost_includes_near_meet"].cast<bool>();
     TORCH_CHECK(sched_getaffinity(0, sizeof(process_cpus), &process_cpus) == 0,
                 "sched_getaffinity failed");
 
@@ -650,9 +644,6 @@ public:
 
   // Channel 0 is the costmap and channel 1 the elevation, as utils.get_map.
   void set_world(torch::Tensor world) {
-    // Every search starts here. Popped vertices stay alive (Seen) for a whole search, so within one search
-    // no address in goal_cost_added is reused; across searches it could be.
-    goal_cost_added.clear();
     ada_goal[0] = ada_goal[1] = NAN; // a new world needs a new grid
     TORCH_CHECK(world.dim() == 3 && world.size(2) == 2,
                 "World tensor must be H x W x 2 (costmap, heightmap)");
@@ -704,16 +695,10 @@ public:
 #endif
   }
 
-  // The search's goal test. With goal_cost_includes_near_meet (one-way search), a vertex that passes it
-  // has the near-meet distance to the goal added to its g, once: the original IGHA* records a goal at
-  // u.cost + u.near_meet_distance(goal), and the C++ search records the g of the popped vertex right after
-  // this test. The vertex is not expanded after it, and the G and V tables keep the g it was inserted with,
-  // as Python's do. (Adding it when the vertex is created instead let it lose its cell to cheaper vertices.)
+  // The search's goal test. ighastar records a goal at its g + h: h, an admissible lower bound on the cost from
+  // the goal region to the goal itself, takes the place of the near-meet distance the original IGHA* added.
   bool reached_goal_region(std::shared_ptr<Node> v, std::shared_ptr<Node> goal) {
-    const bool reached = in_goal_region(v, goal);
-    if (reached && goal_cost_includes_near_meet && time_direction == 1 && goal_cost_added.insert(v.get()).second)
-      v->g.value += compute_near_meet_distance(v->pose, goal->pose);
-    return reached;
+    return in_goal_region(v, goal);
   }
 
   bool in_goal_region(const std::shared_ptr<Node> &v, const std::shared_ptr<Node> &goal) {
